@@ -37,29 +37,29 @@
   packages:
     - linux
     - linux-headers
-    - nvidia
+    - nvidia-open
     - nvidia-settings
     - nvidia-utils
 - name: "Nvidia-lts with linux-lts kernel"
-  description: "Installs nvidia-lts and linux-lts kernel - check Arch wiki nvidia"
+  description: "Installs nvidia-open-dkms and linux-lts kernel - check Arch wiki nvidia"
   critical: false
   hidden: false
   selected: false
   packages:
     - linux-lts
     - linux-lts-headers
-    - nvidia-lts
+    - nvidia-open-dkms
     - nvidia-settings
     - nvidia-utils
 - name: "Nvidia with Linux-zen kernel"
-  description: "Installs nvidia and linux-zen kernel"
+  description: "Installs nvidia-open-dkms and linux-zen kernel"
   critical: false
   hidden: false
   selected: false
   packages:
     - linux-zen
     - linux-zen-headers
-    - nvidia
+    - nvidia-open-dkms
     - nvidia-settings
     - nvidia-utils
 - name: "Cuda toolkit"

@@ -5,7 +5,7 @@
   selected: false
   expanded: true
   packages:
-    - arcolinux-meta-steam
+    - steam
     - armagetronad
     - astromenace
     - chromium-bsu

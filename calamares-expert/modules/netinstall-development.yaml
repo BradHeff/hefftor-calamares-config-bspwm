@@ -5,7 +5,6 @@
   selected: false
   expanded: true
   packages:
-    - atom
     - brackets-bin
     - code
     - geany

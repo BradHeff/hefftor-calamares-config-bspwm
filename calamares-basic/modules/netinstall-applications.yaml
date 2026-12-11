@@ -13,7 +13,7 @@
     - mcomix
     - pdfarranger
     - plank
-    - arcolinux-plank-themes-git
+    - hefftor-plank-themes-git
     - screenkey-git
     - xfburn
 - name: "File Manager"
@@ -81,7 +81,6 @@
     - lxterminal
     - sakura
     - terminator
-    - termite
     - tilix
     - tilda
     - tmux
@@ -124,4 +123,3 @@
     - zsh-completions
     - zsh-syntax-highlighting
     - oh-my-zsh-git
-    - arcolinux-zsh-git

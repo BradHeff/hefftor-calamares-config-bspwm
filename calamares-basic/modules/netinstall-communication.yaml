@@ -5,15 +5,13 @@
   selected: false
   expanded: true
   packages:
-    - arcolinux-teamviewer
     - discord
     - krdc
     - qtox
     - remmina
-    - riot-desktop
+    - element-desktop
     - skypeforlinux-stable-bin
     - slack-desktop
-    - teams
     - telegram-desktop
     - tigervnc
     - viber

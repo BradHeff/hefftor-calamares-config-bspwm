@@ -156,46 +156,48 @@ Rectangle {
 
         Item { Layout.fillHeight: true }
 
-        // ---- footer ----
-        RowLayout {
+        // ---- footer: version above, links below (no overlap at any width) ----
+        Column {
             Layout.fillWidth: true
-            Layout.leftMargin: 16
-            Layout.rightMargin: 16
             Layout.bottomMargin: 14
-            spacing: 6
+            spacing: 4
 
             Text {
+                anchors.horizontalCenter: parent.horizontalCenter
                 text: "HefftorLinux " + Branding.string(Branding.ShortVersion)
                 color: "#5d6277"
                 font.family: lato.name
                 font.pixelSize: 11
-                Layout.fillWidth: true
             }
-            Text {
-                text: qsTr("About")
-                color: aboutMouse.containsMouse ? "#e6e8ff" : "#9aa1b9"
-                font.family: lato.name
-                font.pixelSize: 11
-                MouseArea {
-                    id: aboutMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: debug.about()
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 14
+                Text {
+                    text: qsTr("About")
+                    color: aboutMouse.containsMouse ? "#e6e8ff" : "#9aa1b9"
+                    font.family: lato.name
+                    font.pixelSize: 11
+                    MouseArea {
+                        id: aboutMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: debug.about()
+                    }
                 }
-            }
-            Text {
-                visible: debug.enabled
-                text: qsTr("Debug")
-                color: debugMouse.containsMouse ? "#e6e8ff" : "#9aa1b9"
-                font.family: lato.name
-                font.pixelSize: 11
-                MouseArea {
-                    id: debugMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: debug.toggle()
+                Text {
+                    visible: debug.enabled
+                    text: qsTr("Debug")
+                    color: debugMouse.containsMouse ? "#e6e8ff" : "#9aa1b9"
+                    font.family: lato.name
+                    font.pixelSize: 11
+                    MouseArea {
+                        id: debugMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: debug.toggle()
+                    }
                 }
             }
         }

@@ -21,7 +21,7 @@ strings:
     shortProductName:    HefftorLinux
     version:             "2026.12"
     shortVersion:        "2026.12"
-    versionedName:       HefftorLinux 2026.12
+    versionedName:       HefftorLinux
     shortVersionedName:  HefftorLinux 2026.12
     bootloaderEntryName: HefftorLinux
     productUrl:          https://hefftorlinux.com/

@@ -1,0 +1,22 @@
+name: Check installer config
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - run: python3 tools/validate.py
+
+  packages:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/ci-pacman.sh
+      - run: tools/check-packages.sh

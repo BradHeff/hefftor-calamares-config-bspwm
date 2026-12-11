@@ -7,3 +7,43 @@ bootloader.conf, list-style options and `efi: true` mounts in mount.conf, and
 `defaultDesktopEnvironment` in displaymanager.conf. Microcode is loaded by the
 mkinitcpio `microcode` hook, so the old custom `ucode` module is gone and
 intel-ucode/amd-ucode are no longer removed after install.
+
+## Look and feel
+
+The `hefftorlinux` branding (identical in `calamares-basic` and
+`calamares-expert`) uses the hefftorlinux.com dark palette and the logo's
+red to blue gradient:
+
+- `calamares-sidebar.qml`: progress sidebar with logo, numbered steps and
+  ticks for finished steps (needs Calamares built with QML support)
+- `stylesheet.qss`: dark theme for every page, accent `#8f96f2`
+- `show.qml`: install slideshow (slideshowAPI 2)
+- `welcome.png` and `chooser/*.png`: rendered by
+  `tools/make-branding-images.py` (Pillow); edit the script and re-run it
+  rather than editing the PNGs
+- `fonts/`: Lato (SIL OFL 1.1), loaded by the QML files
+
+Previews of the pages are in `docs/preview/`.
+
+## What the user can choose
+
+| Page | Basic | Expert | Module |
+| --- | --- | --- | --- |
+| Kernel: linux, lts, zen, hardened (with headers) | yes | yes | `packagechooser@kernel` |
+| Graphics: open source (Mesa) or NVIDIA open DKMS | yes | yes | `packagechooser@gpu` |
+| Extra browsers: Chromium, Vivaldi, Falkon, qutebrowser | | yes | `packagechooser@browser` |
+| Office: LibreOffice Fresh or Still, AbiWord + Gnumeric | | yes | `packagechooser@office` |
+| Software: grouped categories, single apps selectable | | yes | `netinstall@software` |
+
+Everything is installed by `packages@choice` with `pacman --needed`, so
+nothing already on the live image is downloaded twice. Every package must
+exist in Arch (core, extra, multilib) or a Hefftor repo, because one
+missing name aborts the install.
+
+## Checks
+
+- `python3 tools/validate.py`: YAML parses, instances and files referenced
+  by settings.conf, netinstall and packagechooser exist, branding matches
+  in both modes
+- `tools/check-packages.sh` (on Arch): every package set exists and
+  resolves. CI runs both in `.github/workflows/check.yml`.

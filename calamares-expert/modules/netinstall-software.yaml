@@ -32,10 +32,6 @@
       description: Voice, video and text chat
     - name: element-desktop
       description: Matrix chat client
-    - name: hexchat
-      description: IRC client
-    - name: pidgin
-      description: Multi-protocol instant messenger
   - name: Remote desktop
     description: Connect to other computers
     selected: false
@@ -112,8 +108,6 @@
       description: Non-linear video editor
     - name: shotcut
       description: Cross-platform video editor
-    - name: openshot
-      description: Simple video editor
     - name: handbrake
       description: Video transcoder
   - name: Audio production
@@ -136,8 +130,6 @@
     packages:
     - name: obs-studio
       description: Streaming and screen recording
-    - name: simplescreenrecorder
-      description: Easy screen recorder
   - name: Media centre
     description: TV style media centre
     selected: false
@@ -212,8 +204,6 @@
       description: Vim based text editor
     - name: kate
       description: KDE advanced text editor
-    - name: intellij-idea-community-edition
-      description: Java and Kotlin IDE
     - name: pycharm-community-edition
       description: Python IDE
   - name: Version control

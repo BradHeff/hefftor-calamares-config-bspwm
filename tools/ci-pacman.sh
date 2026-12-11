@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # CI only: enable multilib and the Hefftor repos in an archlinux container.
 set -euo pipefail
-sed -i '/^#\[multilib\]/,/^#Include/ s/^#//' /etc/pacman.conf
+if ! grep -q '^\[multilib\]' /etc/pacman.conf; then
+    printf '\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' >> /etc/pacman.conf
+fi
 cat >> /etc/pacman.conf <<'CONF'
 
 [hefftor-repo]

@@ -1,0 +1,402 @@
+# HefftorLinux software selection for the Calamares netinstall page.
+# Only packages from Arch (core, extra, multilib) and the Hefftor repos:
+# a missing package aborts the install, so tools/check-packages.sh
+# verifies every name here in CI.
+- name: Internet and communication
+  description: Mail, chat, remote desktop, downloads and file sync
+  selected: false
+  expanded: false
+  critical: false
+  subgroups:
+  - name: Email
+    description: Desktop mail clients
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: thunderbird
+      description: Mozilla Thunderbird mail and calendar
+    - name: evolution
+      description: GNOME mail, calendar and contacts
+    - name: geary
+      description: Simple, modern mail client
+  - name: Chat and calls
+    description: Messaging apps
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: telegram-desktop
+      description: Telegram messenger
+    - name: discord
+      description: Voice, video and text chat
+    - name: element-desktop
+      description: Matrix chat client
+    - name: hexchat
+      description: IRC client
+    - name: pidgin
+      description: Multi-protocol instant messenger
+  - name: Remote desktop
+    description: Connect to other computers
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: remmina
+      description: RDP, VNC and SSH client
+    - name: freerdp
+      description: RDP protocol support for Remmina
+    - name: tigervnc
+      description: VNC server and viewer
+    - name: krdc
+      description: KDE remote desktop client
+  - name: Downloads and sync
+    description: Torrents, FTP and cloud sync
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: qbittorrent
+      description: BitTorrent client
+    - name: transmission-gtk
+      description: Lightweight BitTorrent client
+    - name: filezilla
+      description: FTP, FTPS and SFTP client
+    - name: nextcloud-client
+      description: Nextcloud desktop sync
+    - name: syncthing
+      description: Peer to peer file sync
+- name: Multimedia
+  description: Players, music, video editing, audio production and recording
+  selected: false
+  expanded: false
+  critical: false
+  subgroups:
+  - name: Video players
+    description: Watch video files and streams
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: mpv
+      description: Minimal, keyboard driven video player
+    - name: vlc
+      description: Plays almost anything
+    - name: celluloid
+      description: GTK front end for mpv
+    - name: smplayer
+      description: Qt front end for mpv
+  - name: Music players
+    description: Listen to your library
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: strawberry
+      description: Music player and collection organiser
+    - name: audacious
+      description: Lightweight audio player
+    - name: rhythmbox
+      description: GNOME music player
+    - name: lollypop
+      description: Modern GNOME music player
+    - name: elisa
+      description: KDE music player
+  - name: Video editing
+    description: Cut, convert and edit video
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: kdenlive
+      description: Non-linear video editor
+    - name: shotcut
+      description: Cross-platform video editor
+    - name: openshot
+      description: Simple video editor
+    - name: handbrake
+      description: Video transcoder
+  - name: Audio production
+    description: Record and edit audio
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: audacity
+      description: Audio editor and recorder
+    - name: ardour
+      description: Digital audio workstation
+    - name: lmms
+      description: Music production studio
+  - name: Recording and streaming
+    description: Capture your screen
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: obs-studio
+      description: Streaming and screen recording
+    - name: simplescreenrecorder
+      description: Easy screen recorder
+  - name: Media centre
+    description: TV style media centre
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: kodi
+      description: Kodi media centre
+- name: Graphics and design
+  description: Photo editing, drawing, 3D and photo management
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+  - name: gimp
+    description: Image editor
+  - name: inkscape
+    description: Vector graphics editor
+  - name: krita
+    description: Digital painting
+  - name: blender
+    description: 3D creation suite
+  - name: darktable
+    description: RAW photo workflow
+  - name: shotwell
+    description: Photo manager
+- name: Office and reading
+  description: Documents, PDFs, e-books and scanning
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+  - name: calibre
+    description: E-book library manager
+  - name: okular
+    description: Document viewer
+  - name: evince
+    description: GNOME document viewer
+  - name: zathura
+    description: Keyboard driven document viewer
+  - name: zathura-pdf-mupdf
+    description: PDF support for zathura
+  - name: xournalpp
+    description: Handwritten notes and PDF annotation
+  - name: pdfarranger
+    description: Merge, split and reorder PDFs
+  - name: ghostwriter
+    description: Distraction free Markdown editor
+  - name: scribus
+    description: Desktop publishing
+  - name: simple-scan
+    description: Document scanner
+- name: Development
+  description: Editors, IDEs, languages and containers
+  selected: false
+  expanded: false
+  critical: false
+  subgroups:
+  - name: Editors and IDEs
+    description: Write code
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: code
+      description: Code - OSS (open source VS Code)
+    - name: geany
+      description: Fast, lightweight IDE
+    - name: geany-plugins
+      description: Plugins for Geany
+    - name: neovim
+      description: Vim based text editor
+    - name: kate
+      description: KDE advanced text editor
+    - name: intellij-idea-community-edition
+      description: Java and Kotlin IDE
+    - name: pycharm-community-edition
+      description: Python IDE
+  - name: Version control
+    description: Git tools
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: git
+      description: Distributed version control
+    - name: github-cli
+      description: GitHub on the command line
+    - name: gitg
+      description: GNOME Git client
+    - name: meld
+      description: Visual diff and merge
+  - name: Languages and runtimes
+    description: Compilers and package managers
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: python-pip
+      description: Python package installer
+    - name: nodejs
+      description: JavaScript runtime
+    - name: npm
+      description: Node package manager
+    - name: go
+      description: Go programming language
+    - name: rustup
+      description: Rust toolchain installer
+    - name: jdk-openjdk
+      description: OpenJDK Java development kit
+  - name: Containers
+    description: Docker and friends
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: docker
+      description: Container engine
+    - name: docker-compose
+      description: Multi-container apps
+    - name: podman
+      description: Daemonless containers
+- name: Gaming
+  description: Steam, Lutris, Wine and performance tools
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+  - name: steam
+    description: Valve's game store and launcher
+  - name: lutris
+    description: Open gaming platform
+  - name: wine
+    description: Run Windows programs
+  - name: winetricks
+    description: Helper scripts for Wine
+  - name: gamemode
+    description: Optimise the system while gaming
+  - name: lib32-gamemode
+    description: 32-bit GameMode support
+  - name: mangohud
+    description: FPS and performance overlay
+  - name: lib32-mangohud
+    description: 32-bit MangoHud support
+- name: Virtualisation
+  description: Run virtual machines
+  selected: false
+  expanded: false
+  critical: false
+  subgroups:
+  - name: VirtualBox
+    description: Oracle VirtualBox with DKMS kernel modules
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: virtualbox
+      description: VirtualBox
+    - name: virtualbox-host-dkms
+      description: Kernel modules for any kernel
+    - name: virtualbox-guest-iso
+      description: Guest additions ISO
+  - name: QEMU and virt-manager
+    description: KVM virtual machines with a desktop manager
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: qemu-desktop
+      description: QEMU for desktop use
+    - name: virt-manager
+      description: Virtual machine manager
+    - name: libvirt
+      description: Virtualisation API and daemon
+    - name: dnsmasq
+      description: Networking for libvirt VMs
+    - name: edk2-ovmf
+      description: UEFI firmware for VMs
+- name: System tools
+  description: Backups, disks, monitoring, firewall and printing
+  selected: false
+  expanded: false
+  critical: false
+  subgroups:
+  - name: Backup and cleanup
+    description: Keep your system safe and tidy
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: timeshift
+      description: System restore snapshots
+    - name: bleachbit
+      description: Free disk space and protect privacy
+  - name: Disks
+    description: Partition and inspect drives
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: gparted
+      description: Partition editor
+    - name: gnome-disk-utility
+      description: Disks utility
+    - name: baobab
+      description: Disk usage analyser
+  - name: Monitoring
+    description: See what your system is doing
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: btop
+      description: Resource monitor
+    - name: htop
+      description: Interactive process viewer
+    - name: fastfetch
+      description: System information in the terminal
+  - name: Firewall
+    description: Simple firewall with a GUI
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: ufw
+      description: Uncomplicated firewall
+    - name: gufw
+      description: GUI for ufw
+  - name: Printing and scanning
+    description: CUPS printing (the cups service is enabled for you)
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: cups
+      description: Printing system
+    - name: cups-pdf
+      description: Print to PDF
+    - name: system-config-printer
+      description: Printer setup tool
+    - name: ghostscript
+      description: PostScript and PDF support
+    - name: gutenprint
+      description: Drivers for many printers
+    - name: sane
+      description: Scanner support
+  - name: Flatpak
+    description: Install apps from Flathub
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: flatpak
+      description: Flatpak app framework
+  - name: Firmware updates
+    description: Update device firmware
+    selected: false
+    expanded: false
+    critical: false
+    packages:
+    - name: fwupd
+      description: Firmware update daemon

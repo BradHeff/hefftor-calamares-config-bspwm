@@ -117,12 +117,14 @@ def run():
             trimmed.append(new_op)
 
     if missing:
+        # The failure dialog shows this as plain text, so no HTML here.
         return ("No internet connection",
-                "These packages are not on the live USB and have to be downloaded: "
-                "<b>{}</b>.<br/><br/>The installer could not reach the package servers ({}). "
-                "Nothing on your disk has been changed.<br/><br/>"
+                "These packages are not on the live USB and have to be downloaded: {}.\n\n"
+                "The installer could not reach the package servers ({}). "
+                "Nothing on your disk has been changed.\n\n"
                 "Connect to the internet and start the installer again, or pick options that "
-                "are already on the live USB, such as the <b>Linux Zen</b> kernel and <b>Open source drivers</b> graphics option."
+                "are already on the live USB: the Linux Zen kernel and the Open source drivers "
+                "graphics option."
                 .format(", ".join(sorted(set(missing))), detail))
 
     libcalamares.utils.debug("packagecheck: everything picked is on the live system already")

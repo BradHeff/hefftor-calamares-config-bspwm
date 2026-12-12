@@ -61,3 +61,21 @@ first in the exec phase, before the disk is partitioned:
   in both modes
 - `tools/check-packages.sh` (on Arch): every package set exists and
   resolves. CI runs both in `.github/workflows/check.yml`.
+
+## Other editions (XFCE)
+
+This repository is the single source for every edition's installer. The
+bspwm config is the one in `calamares-basic` and `calamares-expert`; other
+editions are made from it at package build time:
+
+```bash
+python3 tools/make-edition.py xfce "$pkgdir/etc"
+```
+
+`editions/xfce/edits.json` lists what changes for XFCE: the default session
+(`startxfce4` / `xfce.desktop`), the config package removed after install,
+the desktop slide in the slideshow and the Welcome image
+(`editions/xfce/welcome.png`, made by `tools/make-branding-images.py`). Each
+edit must match exactly once, so if a bspwm change moves the text the XFCE
+package build fails instead of shipping bspwm settings. CI builds the XFCE
+config and runs `tools/validate.py` on it too.

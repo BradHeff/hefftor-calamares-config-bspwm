@@ -4,6 +4,8 @@
 Writes into branding/hefftorlinux of both calamares-basic and calamares-expert:
   welcome.png          product image on the Welcome page
   chooser/<id>.png     preview cards for the packagechooser pages
+and, for each other edition in EDITIONS:
+  editions/<name>/welcome.png   the Welcome image with that desktop's name
 
 Needs Pillow. Fonts come from branding/hefftorlinux/fonts (Lato, OFL).
 Run from the repository root:  python3 tools/make-branding-images.py
@@ -58,7 +60,7 @@ def rounded_mask(w, h, r, scale=4):
     return m.resize((w, h), Image.LANCZOS)
 
 
-def welcome():
+def welcome(desktop="bspwm"):
     w, h = 960, 420
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     logo = Image.open(os.path.join(SRC, "logo.png")).convert("RGBA").resize((220, 220), Image.LANCZOS)
@@ -78,7 +80,7 @@ def welcome():
     ImageDraw.Draw(mask).text((x + wa, 262), b, font=f, fill=255)
     grad = gradient(w, h, GRAD).convert("RGBA")
     img.paste(grad, (0, 0), mask)
-    t = "Arch based  •  bspwm  •  made to be yours"
+    t = f"Arch based  •  {desktop}  •  made to be yours"
     f2 = font("regular", 24)
     d.text(((w - d.textlength(t, font=f2)) / 2, 352), t, font=f2, fill=MUTED)
     return img
@@ -132,6 +134,11 @@ CARDS = {
 }
 
 
+# Other editions built from this config (see tools/make-edition.py):
+# folder name in editions/ -> desktop name on the Welcome image
+EDITIONS = {"xfce": "XFCE"}
+
+
 def main():
     if not os.path.isdir(os.path.join(SRC, "fonts")):
         sys.exit("fonts/ missing in " + SRC)
@@ -142,7 +149,12 @@ def main():
         os.makedirs(os.path.join(tgt, "chooser"), exist_ok=True)
         for rel, im in imgs.items():
             im.save(os.path.join(tgt, rel), optimize=True)
-    print("wrote", len(imgs), "images to", len(TARGETS), "branding folders")
+    for name, desktop in EDITIONS.items():
+        out = os.path.join(ROOT, "editions", name)
+        os.makedirs(out, exist_ok=True)
+        welcome(desktop).save(os.path.join(out, "welcome.png"), optimize=True)
+    print("wrote", len(imgs), "images to", len(TARGETS), "branding folders and",
+          len(EDITIONS), "edition welcome images")
 
 
 if __name__ == "__main__":

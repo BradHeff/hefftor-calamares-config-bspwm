@@ -7,6 +7,8 @@
 - packagechooser screenshots exist in the branding folder
 - basic and expert ship identical branding
 Run from the repository root:  python3 tools/validate.py
+To check a config made by tools/make-edition.py, pass the folder it wrote:
+  python3 tools/validate.py /tmp/xfce
 """
 import filecmp
 import glob
@@ -14,7 +16,7 @@ import os
 import sys
 import yaml
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODES = ["calamares-basic", "calamares-expert"]
 errors = []
 

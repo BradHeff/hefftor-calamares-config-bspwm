@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: no
+# SPDX-License-Identifier: CC0-1.0
+#
+# HefftorLinux: checks, before the disk is touched, that every package
+# picked on the Kernel, Graphics, Browser, Office and Software pages can
+# actually be installed. See main.py.
+---
+type:       "job"
+name:       "packagecheck"
+interface:  "python"
+script:     "main.py"
+noconfig:   true

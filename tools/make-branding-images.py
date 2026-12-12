@@ -136,7 +136,7 @@ CARDS = {
 
 # Other editions built from this config (see tools/make-edition.py):
 # folder name in editions/ -> desktop name on the Welcome image
-EDITIONS = {"xfce": "XFCE"}
+EDITIONS = {"xfce": "XFCE", "gnome": "GNOME"}
 
 
 def main():

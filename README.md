@@ -40,6 +40,20 @@ nothing already on the live image is downloaded twice. Every package must
 exist in Arch (core, extra, multilib) or a Hefftor repo, because one
 missing name aborts the install.
 
+## Installing without internet
+
+The live ISO has no pacman sync databases, so `pacman -S` in the new system
+only works online. The `packagecheck` job (in `modules/packagecheck/`) runs
+first in the exec phase, before the disk is partitioned:
+
+- If the package mirrors answer, nothing changes.
+- If they don't, packages that are already on the live system (Linux Zen and
+  its headers, Mesa) are dropped from the list, so an offline install with
+  those choices finishes.
+- If anything picked still has to be downloaded, the install stops with a
+  "No internet connection" message that names the packages. The disk has not
+  been touched at that point.
+
 ## Checks
 
 - `python3 tools/validate.py`: YAML parses, instances and files referenced

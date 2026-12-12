@@ -122,7 +122,7 @@ def run():
                 "<b>{}</b>.<br/><br/>The installer could not reach the package servers ({}). "
                 "Nothing on your disk has been changed.<br/><br/>"
                 "Connect to the internet and start the installer again, or pick options that "
-                "are already on the live USB, such as the <b>Linux Zen</b> kernel and <b>Open source</b> graphics."
+                "are already on the live USB, such as the <b>Linux Zen</b> kernel and <b>Open source drivers</b> graphics option."
                 .format(", ".join(sorted(set(missing))), detail))
 
     libcalamares.utils.debug("packagecheck: everything picked is on the live system already")

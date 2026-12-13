@@ -79,3 +79,6 @@ the desktop slide in the slideshow and the Welcome image
 edit must match exactly once, so if a bspwm change moves the text the XFCE
 package build fails instead of shipping bspwm settings. CI builds the XFCE
 config and runs `tools/validate.py` on it too.
+
+`editions/gnome/edits.json` does the same for GNOME, and also switches the
+display manager from SDDM to GDM (`gnome-session` / `gnome.desktop`).

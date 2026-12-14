@@ -1,6 +1,8 @@
 {
   "_comment": "Changes that turn the bspwm installer config into the Plasma Tiling one. Applied by tools/make-edition.py to both calamares-basic and calamares-expert. Each 'find' must appear exactly once in its file.",
-  "files": {},
+  "files": {
+    "branding/hefftorlinux/welcome.png": "welcome.png"
+  },
   "edits": [
     {
       "file": "settings.conf",

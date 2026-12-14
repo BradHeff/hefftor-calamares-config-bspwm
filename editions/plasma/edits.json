@@ -36,6 +36,16 @@
       "file": "branding/hefftorlinux/show.qml",
       "find": "Swap Polybar layouts, pick a Conky theme, change the lock screen and rotate wallpapers.",
       "replace": "Change the colours, add widgets and pick a new wallpaper from System Settings."
+    },
+    {
+      "file": "settings.conf",
+      "find": "  - shellprocess@vconsole\n  - initcpiocfg\n",
+      "replace": "  - shellprocess@vconsole\n  - plymouthcfg\n  - initcpiocfg\n"
+    },
+    {
+      "file": "modules/plymouthcfg.conf",
+      "find": "plymouth_theme: spinfinity",
+      "replace": "plymouth_theme: hefftor"
     }
   ]
 }

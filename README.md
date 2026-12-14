@@ -82,3 +82,7 @@ config and runs `tools/validate.py` on it too.
 
 `editions/gnome/edits.json` does the same for GNOME, and also switches the
 display manager from SDDM to GDM (`gnome-session` / `gnome.desktop`).
+
+`editions/herbstluftwm/edits.json` changes the default session to
+`herbstluftwm` and rewrites the desktop slide. Everything else (SDDM,
+package choices, branding) is the same as bspwm.

@@ -16,6 +16,8 @@ jobs:
         run: python3 tools/make-edition.py xfce /tmp/xfce && python3 tools/validate.py /tmp/xfce
       - name: GNOME edition
         run: python3 tools/make-edition.py gnome /tmp/gnome && python3 tools/validate.py /tmp/gnome
+      - name: herbstluftwm edition
+        run: python3 tools/make-edition.py herbstluftwm /tmp/herbstluftwm && python3 tools/validate.py /tmp/herbstluftwm
 
   packages:
     runs-on: ubuntu-latest

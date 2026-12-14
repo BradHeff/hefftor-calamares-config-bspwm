@@ -1,0 +1,20 @@
+{
+  "_comment": "Changes that turn the bspwm installer config into the herbstluftwm one. Applied by tools/make-edition.py to both calamares-basic and calamares-expert. Each 'find' must appear exactly once in its file.",
+  "files": {
+    "branding/hefftorlinux/welcome.png": "welcome.png"
+  },
+  "edits": [
+    {"file": "settings.conf",
+     "find": "Calamares settings for the HefftorLinux bspwm installer",
+     "replace": "Calamares settings for the HefftorLinux herbstluftwm installer"},
+    {"file": "modules/displaymanager.conf",
+     "find": "    executable: \"bspwm\"\n    desktopFile: \"bspwm\"",
+     "replace": "    executable: \"herbstluftwm\"\n    desktopFile: \"herbstluftwm\""},
+    {"file": "modules/packages.conf",
+     "find": "    - hefftor-calamares-config-bspwm-git",
+     "replace": "    - hefftor-calamares-config-herbstluftwm-git"},
+    {"file": "branding/hefftorlinux/show.qml",
+     "find": "        eyebrow: qsTr(\"bspwm desktop\")\n        heading: qsTr(\"Tiling that stays out of your way\")\n        body: qsTr(\"Windows arrange themselves so you never fight for space. Everything is a keystroke away:\")",
+     "replace": "        eyebrow: qsTr(\"herbstluftwm desktop\")\n        heading: qsTr(\"Tiling you shape with frames\")\n        body: qsTr(\"Split the screen into frames and windows fill them. Super + U and Super + O split, Super + R removes a frame. More keys:\")"}
+  ]
+}

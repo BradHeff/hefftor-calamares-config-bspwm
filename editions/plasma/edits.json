@@ -1,0 +1,53 @@
+{
+  "_comment": "Changes that turn the bspwm installer config into the Plasma one. Applied by tools/make-edition.py to both calamares-basic and calamares-expert. Each 'find' must appear exactly once in its file.",
+  "files": {
+    "branding/hefftorlinux/welcome.png": "welcome.png"
+  },
+  "edits": [
+    {
+      "file": "settings.conf",
+      "find": "Calamares settings for the HefftorLinux bspwm installer",
+      "replace": "Calamares settings for the HefftorLinux Plasma installer"
+    },
+    {
+      "file": "modules/displaymanager.conf",
+      "find": "    executable: \"bspwm\"\n    desktopFile: \"bspwm\"",
+      "replace": "    executable: \"startplasma-wayland\"\n    desktopFile: \"plasma\""
+    },
+    {
+      "file": "modules/packages.conf",
+      "find": "    - hefftor-calamares-config-bspwm-git",
+      "replace": "    - hefftor-calamares-config-plasma-git"
+    },
+    {
+      "file": "modules/packages.conf",
+      "find": "    - ckbcomp\n    - kpmcore\n    - kservice\n    - ki18n\n    - kconfig\n    - kwidgetsaddons\n    - kcoreaddons\n",
+      "replace": "    - ckbcomp\n"
+    },
+    {
+      "file": "branding/hefftorlinux/show.qml",
+      "find": "        eyebrow: qsTr(\"bspwm desktop\")\n        heading: qsTr(\"Tiling that stays out of your way\")\n        body: qsTr(\"Windows arrange themselves so you never fight for space. Everything is a keystroke away:\")\n        points: [\n            { k: \"Super + Enter\", v: qsTr(\"Terminal\") },\n            { k: \"Super + F12\", v: qsTr(\"App launcher\") },\n            { k: \"Super + Shift + Enter\", v: qsTr(\"File manager\") },\n            { k: \"Super + X\", v: qsTr(\"Log out, restart or shut down\") }",
+      "replace": "        eyebrow: qsTr(\"Plasma desktop\")\n        heading: qsTr(\"The full KDE desktop, themed\")\n        body: qsTr(\"Plasma 6 on Wayland in Hefftor-Dark, with a bottom panel and everything in System Settings. Handy keys:\")\n        points: [\n            { k: \"Super\", v: qsTr(\"App menu\") },\n            { k: \"Ctrl + Alt + T\", v: qsTr(\"Terminal\") },\n            { k: \"Super + E\", v: qsTr(\"Files\") },\n            { k: \"Super + L\", v: qsTr(\"Lock the screen\") }"
+    },
+    {
+      "file": "branding/hefftorlinux/show.qml",
+      "find": "the Welcome app, Hefflogout, the Polybar editor, the lock screen settings and more.",
+      "replace": "the Welcome app, the Skel app and more, next to System Settings."
+    },
+    {
+      "file": "branding/hefftorlinux/show.qml",
+      "find": "Swap Polybar layouts, pick a Conky theme, change the lock screen and rotate wallpapers.",
+      "replace": "Change the colours, add widgets and pick a new wallpaper from System Settings."
+    },
+    {
+      "file": "settings.conf",
+      "find": "  - shellprocess@vconsole\n  - initcpiocfg\n",
+      "replace": "  - shellprocess@vconsole\n  - plymouthcfg\n  - initcpiocfg\n"
+    },
+    {
+      "file": "modules/plymouthcfg.conf",
+      "find": "plymouth_theme: spinfinity",
+      "replace": "plymouth_theme: hefftor"
+    }
+  ]
+}

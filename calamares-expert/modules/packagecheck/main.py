@@ -7,55 +7,26 @@
 # packages the chooser pages queued in globalstorage "packageOperations"
 # and at whether the package mirrors can be reached right now.
 #
-# - Online: nothing changes; packages@choice syncs and installs as usual.
-# - Offline: the live ISO ships no pacman sync databases, so any
-#   "pacman -S" in the target fails. Packages that are already installed
-#   on the live system (for example linux-zen and linux-zen-headers) are
-#   taken off the list, so an offline install still works. If something
-#   is left that would have to be downloaded, the install stops here with
-#   a clear "no internet" message, before the disk is changed.
-
-import shutil
+# An entirely bundled selection needs no network or upgrade.
+# For extra packages let pacman try all mirrors and resolve the upgrade
+# with the selected packages before any partition changes.
 import subprocess
 
 import libcalamares
-
-ARCH_MIRRORLIST = "/etc/pacman.d/mirrorlist"
 
 
 def pretty_name():
     return "Checking the packages you picked"
 
 
-def first_server(path):
-    try:
-        with open(path) as f:
-            for line in f:
-                line = line.strip()
-                if line.startswith("Server") and "=" in line:
-                    return line.split("=", 1)[1].strip()
-    except OSError:
-        pass
-    return None
-
-
 def mirrors_reachable():
-    """Return (ok, detail). Quick curl probe, then a real pacman -Sy."""
-    server = first_server(ARCH_MIRRORLIST)
-    if server and shutil.which("curl"):
-        url = server.replace("$repo", "core").replace("$arch", "x86_64") + "/core.db"
-        probe = subprocess.run(["curl", "-fsS", "-o", "/dev/null", "--max-time", "15", url],
-                               capture_output=True, text=True)
-        if probe.returncode != 0:
-            return False, (probe.stderr.strip() or "could not download " + url)
     try:
         sync = subprocess.run(["pacman", "-Sy", "--noconfirm"], capture_output=True,
                               text=True, timeout=300)
     except subprocess.TimeoutExpired:
         return False, "pacman -Sy timed out"
     if sync.returncode != 0:
-        err = [l for l in (sync.stderr or "").splitlines() if l.strip()]
-        return False, err[-1] if err else "pacman -Sy failed"
+        return False, sync.stderr.strip()[-500:] or "pacman -Sy failed"
     return True, ""
 
 
@@ -84,17 +55,22 @@ def run():
                 name = name_of(entry)
                 if name:
                     wanted.append(name)
-    if not wanted:
-        return None
-
-    online, detail = mirrors_reachable()
+    have = installed_packages()
+    online, detail = (False, "")
+    if set(wanted) - have:
+        online, detail = mirrors_reachable()
     gs.insert("hasInternet", online)
     if online:
-        libcalamares.utils.debug("packagecheck: mirrors reachable, leaving package list alone")
+        targets = sorted({name_of(e) for op in operations for e in op.get("install", [])})
+        try:
+            result = subprocess.run(["pacman", "-Sup", "--needed", "--noconfirm",
+                                     "--", *targets], capture_output=True, text=True, timeout=180)
+        except subprocess.TimeoutExpired:
+            return ("Package check timed out", "No partitions have been changed.")
+        if result.returncode:
+            return ("Package selection cannot be installed",
+                    "No partitions have been changed. " + result.stderr.strip()[-800:])
         return None
-
-    libcalamares.utils.warning("packagecheck: no package mirrors ({}), installing offline".format(detail))
-    have = installed_packages()
 
     missing = []
     trimmed = []
@@ -118,7 +94,7 @@ def run():
 
     if missing:
         # The failure dialog shows this as plain text, so no HTML here.
-        return ("No internet connection",
+        return ("Package servers unavailable",
                 "These packages are not on the live USB and have to be downloaded: {}.\n\n"
                 "The installer could not reach the package servers ({}). "
                 "Nothing on your disk has been changed.\n\n"

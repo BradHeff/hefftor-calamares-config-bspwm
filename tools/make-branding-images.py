@@ -136,7 +136,7 @@ CARDS = {
 
 # Other editions built from this config (see tools/make-edition.py):
 # folder name in editions/ -> desktop name on the Welcome image
-EDITIONS = {"xfce": "XFCE", "gnome": "GNOME", "plasma": "Plasma", "plasma-tiling": "Plasma Tiling", "herbstluftwm": "herbstluftwm"}
+EDITIONS = {"xfce": "XFCE", "gnome": "GNOME", "plasma": "Plasma", "plasma-tiling": "Plasma Tiling", "herbstluftwm": "herbstluftwm", "hyprland": "Hyprland"}
 
 
 def main():
